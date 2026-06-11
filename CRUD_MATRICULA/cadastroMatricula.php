@@ -1,101 +1,150 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CadMatricula</title>
+    <title>Cadastro Matrícula</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body style="font-family: helvetica;">
-    <form>
-        <p align="center">
-            <font size="7" face="Arial">U.C Teste de Sistemas - U.C Testes de Sistemas - SENAI SC</font>
-        </p>
-    </form>
-    <h4>
-         <font color="red">
-            <center>Formulário de Cadastro de Matricula</center>
-        </font>   
-    </h4>
 
-    <hr width="100%" align="center" size="3" color="blue">
+<body class="bg-light">
 
+    <div class="container py-3">
 
-<?php
+        <div class="text-center">
+            <h1 class="text-primary">
+                U.C Testes de Sistemas - SENAI SC
+            </h1>
 
-if (isset($_POST["nivel"]) && isset($_POST["turno"]) && isset($_POST["serie"]) && isset($_POST["extraCurso"]) != ''){
-    
-    $nivel = $_POST["nivel"];
-    $turno = $_POST["turno"];
-    $serie = $_POST["serie"];
-    $extraCurso = $_POST["extraCurso"];
+            <h4 class="text-success mt-1">
+                Formulário de Cadastro de Matrícula
+            </h4>
+        </div>
 
+        <hr class="border border-dark">
 
-            $conexao = new mysqli("127.0.0.1","root","","sistemaescola");
-            if($conexao->connect_errno){
-                $erro = "Ocorreu um erro na conexão com o banco de dados.";
-                exit;
-            }
+        <div class="card shadow p-4">
 
-            $stmt = $conexao->prepare("INSERT INTO `matricula`(`nivel`,`turno`,`serie`,`cursoExtra`) VALUES(?,?,?,?)");
-            $stmt->bind_param('ssss', $nivel, $turno, $serie, $extraCurso);
+            <h2 class="text-center mb-3">
+                Resultado do Cadastro
+            </h2>
 
-            if(!$stmt->execute()){
-                $erro = $stmt->error;
+            <?php
+
+            if (
+                isset($_POST["nivel"]) &&
+                isset($_POST["turno"]) &&
+                isset($_POST["serie"]) &&
+                isset($_POST["extraCurso"]) &&
+                $_POST["nivel"] != '' &&
+                $_POST["turno"] != '' &&
+                $_POST["serie"] != '' &&
+                $_POST["extraCurso"] != ''
+            ) {
+
+                $nivel = $_POST["nivel"];
+                $turno = $_POST["turno"];
+                $serie = $_POST["serie"];
+                $extraCurso = $_POST["extraCurso"];
+
+                $conexao = new mysqli("127.0.0.1", "root", "", "sistemaescola");
+
+                if ($conexao->connect_errno) {
+                    $erro = "Ocorreu um erro na conexão com o banco de dados.";
+                } else {
+
+                    $stmt = $conexao->prepare(
+                        "INSERT INTO matricula (nivel, turno, serie, cursoExtra)
+                         VALUES (?, ?, ?, ?)"
+                    );
+
+                    $stmt->bind_param(
+                        'ssss',
+                        $nivel,
+                        $turno,
+                        $serie,
+                        $extraCurso
+                    );
+
+                    if (!$stmt->execute()) {
+                        $erro = $stmt->error;
+                    } else {
+                        $sucesso = "Matrícula cadastrada com sucesso!";
+                    }
+                }
             } else {
-                $sucesso = "Matricula cadastrado com sucesso!";
+                $erro = "Campo obrigatório não preenchido.";
             }
 
-    }
- else {
-    $erro = "Campo obrigatório não preenchido";
-}
+            if (isset($erro)) {
+                echo '
+                <div class="alert alert-danger text-center">
+                    ' . $erro . '
+                </div>';
+            }
 
+            if (isset($sucesso)) {
+                echo '
+                <div class="alert alert-success text-center">
+                    ' . $sucesso . '
+                </div>';
+            }
 
-if(isset($erro)) echo '<div style="color:#F00" align="center">'.$erro.'</div><br><br>';
+            ?>
 
-if(isset($sucesso)) echo '<div style="color:#00F" align="center">'.$sucesso.'</div><br><br>';
+        </div>
 
+        <hr class="mt-4">
 
-?>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
 
-<hr width="100%" align="center" size="3" color="blue">
-        <table width="400" border="0" cellspacing="0" cellspading="0" align="center">
-            <tr>
-            <td>
-                <form method="POST" action="listarMatricula.php">
-                    <center>
-                        <input type="submit" value="Listar Matriculas">
-                    </center>
-                </form>
-            </td>
-            <td>
-                <form method="POST" action="procurarMatricula.php">
-                    <center>
-                        <input type="submit" value="Consultar Matricula">
-                    </center>
-                </form>
-            </td>
-            <td>
-                <form method="POST" action="atualizarMatricula.php">
-                    <center>
-                        <input type="submit" value="Atualizar Dados da Matricula Matricula">
-                    </center>
-                </form>
-            </td>
-            <td>
-                <form method="POST" action="apagarMatricula.php">
-                    <center>
-                        <input type="submit" value="Excluir Dados da Matricula Matricula">
-                    </center>
-                </form>
-            </td>
-            </tr>
-        </table><br>
-        <nav align="center">
-            <a href="index.php">| Home |</a>
-            <a href="formMatricula.php"> Matricula |</a>
-        </nav>
+            <form method="POST" action="listarMatricula.php">
+                <button type="submit" class="btn btn-outline-primary">
+                    Listar Matrículas
+                </button>
+            </form>
+
+            <form method="POST" action="procurarMatricula.php">
+                <button type="submit" class="btn btn-outline-warning">
+                    Consultar Matrícula
+                </button>
+            </form>
+
+            <form method="POST" action="atualizarMatricula.php">
+                <button type="submit" class="btn btn-outline-info">
+                    Atualizar Dados
+                </button>
+            </form>
+
+            <form method="POST" action="apagarMatricula.php">
+                <button type="submit" class="btn btn-outline-danger">
+                    Excluir Dados
+                </button>
+            </form>
+
+        </div>
+
+        <div class="text-center mt-3">
+
+            <a href="../CRUD_ALUNO/index.php" class="btn btn-link">
+                Home
+            </a>
+
+            <a href="formMatricula.php" class="btn btn-link">
+                Matrícula
+            </a>
+
+        </div>
+
         <hr>
-        <p align="center">Prof. Sergio Luiz da Silveira</p> 
+
+        <p class="text-center text-muted">
+            Prof. Sergio Luiz da Silveira
+        </p>
+
+    </div>
+
 </body>
+
 </html>

@@ -1,63 +1,133 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alterar Aluno</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
 </head>
-<body style="font-family: helvetica;">
-    <form>
-        <p align="center">
-            <font size="7" face="Arial">U.C Testes de Sistemas - SENAI SC</font>
+
+<body class="bg-light">
+
+    <div class="container py-1">
+
+        <div class="text-center">
+
+            <h1 class="text-primary">
+                U.C Testes de Sistemas - SENAI SC
+            </h1>
+
+            <h4 class="text-danger mt-1">
+                Alteração de Dados do Aluno
+            </h4>
+
+        </div>
+
+        <hr class="border border-dark">
+
+        <div class="card shadow p-1 mt-1">
+
+            <h2 class="text-center mb-1">
+                Procurar Aluno
+            </h2>
+
+            <form method="POST" action="formAtualizar.php">
+
+                <div class="mb-1">
+
+                    <label class="form-label">
+                        ID do Aluno(a)
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           name="ID"
+                           placeholder="Digite o ID do aluno">
+
+                </div>
+
+                <div class="d-flex justify-content-center gap-2 mt-2">
+
+                    <input type="submit"
+                           value="Procurar"
+                           class="btn btn-outline-primary btn-lg">
+
+                    <input type="reset"
+                           value="Limpar Dados"
+                           class="btn btn-outline-danger btn-lg">
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <hr class="mt-2">
+
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+
+            <form method="POST" action="formAluno.php">
+
+                <button type="submit"
+                        class="btn btn-outline-success">
+                    Registrar Novo Aluno
+                </button>
+
+            </form>
+
+            <form method="POST" action="listar.php">
+
+                <button type="submit"
+                        class="btn btn-outline-primary">
+                    Listar Alunos
+                </button>
+
+            </form>
+
+            <form method="POST" action="procurar.php">
+
+                <button type="submit"
+                        class="btn btn-outline-warning">
+                    Consultar Aluno
+                </button>
+
+            </form>
+
+            <form method="POST" action="apagar.php">
+
+                <button type="submit"
+                        class="btn btn-outline-danger">
+                    Apagar Dados do Aluno
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="text-center mt-1">
+
+            <a href="index.php" class="btn btn-link">
+                Home
+            </a>
+
+            <a href="../CRUD_MATRICULA/formMatricula.php" class="btn btn-link">
+                Matrícula
+            </a>
+
+        </div>
+
+        <hr>
+
+        <p class="text-center text-muted">
+            Prof. Sergio Luiz da Silveira
         </p>
-    </form>
-    <h4>
-        <font color="red">
-            <center>Alteração de Dados do Aluno</center>
-        </font>   
-    </h4>
 
-    <hr width="100%" align="center" size="3" color="blue">
-<h1 align="center">Procurar Aluno</h1>
+    </div>
 
-<form method="POST" action="formAtualizar.php" align="center">
-    ID do Aluno(a):
-    <input type="text" size="30" name="ID"><br><br>
-    <input type="submit" value="Procurar">
-    <input type="reset" value="Limpar Dados">
-</form>
-
-<hr width="100%" align="center" size="3" color="blue">
-        <table width="400" border="0" cellspacing="0" cellspading="0" align="center">
-            <tr>
-            <td>
-                    <form method="POST" action="formAluno.php">
-                        <center><input type="submit" value="Registrar Novo Aluno"></center>
-                    </form>
-                </td>
-                <td>
-                    <form method="POST" action="listar.php">
-                        <center><input type="submit" value="Listar Alunos"></center>
-                    </form>
-                </td>
-                <td>
-                    <form method="POST" action="procurar.php">
-                        <center><input type="submit" value="Consultar Aluno"></center>
-                    </form>
-                </td>
-                <td>
-                    <form method="POST" action="apagar.php">
-                        <center><input type="submit" value="Apagar Dados do  Aluno"></center>
-                    </form>
-                </td>
-            </tr>
-        </table><br>
-        <nav align="center">
-            <a href="index.php">| Home |</a>
-            <a href="formMatricula.php"> Matricula |</a>
-        </nav>
-
-    <hr>
-    <p align="center">Prof. Sergio Luiz da Silveira</p> 
 </body>
+
 </html>

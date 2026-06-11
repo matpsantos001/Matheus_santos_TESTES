@@ -1,86 +1,176 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Listar</title>
+    <title>Consulta de Matrícula</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body style="font-family: helvetica;">
-        <p align="center">
-            <font size="7" face="Arial">U.C Testes de Sistemas - SENAI SC</font>
-        </p>
-    <h4>
-        <font color="red">
-            <center>Dados da Matricula</center>
-        </font>   
-    </h4>
 
-    <hr width="100%" align="center" size="3" color="blue"> 
+<body class="bg-light">
 
-<?php
-    if(empty($_POST["id"])){
-        echo "Por favor preencher o campo do ID";
-    } else {
-        $id = $_POST["id"];
-        $conexao = new mysqli("127.0.0.1","root","","sistemaescola");
-        if($conexao->connect_errno){
-            $erro = "Ocorreu um erro na conexão com o banco de dados.";
-            exit;
-        }
-        $conexao->set_charset("utf8");
+    <div class="container py-3">
 
-        $sql = "SELECT id,nivel,turno,serie,cursoExtra FROM matricula WHERE id LIKE '%$id%'";
-        echo $sql."<hr>";
+        <div class="text-center">
+            <h1 class="text-primary">
+                U.C Testes de Sistemas - SENAI SC
+            </h1>
 
-        $result = $conexao->query($sql);
+            <h4 class="text-success mt-1">
+                Dados da Matrícula
+            </h4>
+        </div>
 
-        if($result->num_rows > 0){
-            while($linha = $result->fetch_assoc()){
-                echo "Id: ".$linha["id"]."<br>";
-                echo "Nivel: ".$linha["nivel"]."<br>";
-                echo "Turno: ".$linha["turno"]."<br>";
-                echo "Série: ".$linha["serie"]."<br>";
-                echo "Curso Extra Curricular: ".$linha["cursoExtra"]."<br>";
+        <hr class="border border-dark">
+
+        <div class="card shadow p-4">
+
+            <h2 class="text-center mb-4">
+                Resultado da Consulta
+            </h2>
+
+            <?php
+
+            if (empty($_POST["id"])) {
+
+                echo '
+                <div class="alert alert-danger text-center">
+                    Por favor preencher o campo do ID.
+                </div>';
+
+            } else {
+
+                $id = $_POST["id"];
+
+                $conexao = new mysqli(
+                    "127.0.0.1",
+                    "root",
+                    "",
+                    "sistemaescola"
+                );
+
+                if ($conexao->connect_errno) {
+
+                    echo '
+                    <div class="alert alert-danger text-center">
+                        Ocorreu um erro na conexão com o banco de dados.
+                    </div>';
+
+                    exit;
+                }
+
+                $conexao->set_charset("utf8");
+
+                $sql = "SELECT id, nivel, turno, serie, cursoExtra
+                        FROM matricula
+                        WHERE id LIKE '%$id%'";
+
+                $result = $conexao->query($sql);
+
+                if ($result->num_rows > 0) {
+
+                    echo '
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered table-hover">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nível</th>
+                                    <th>Turno</th>
+                                    <th>Série</th>
+                                    <th>Curso Extra Curricular</th>
+                                </tr>
+                            </thead>
+                            <tbody>';
+
+                    while ($linha = $result->fetch_assoc()) {
+
+                        echo '
+                        <tr>
+                            <td>' . $linha["id"] . '</td>
+                            <td>' . $linha["nivel"] . '</td>
+                            <td>' . $linha["turno"] . '</td>
+                            <td>' . $linha["serie"] . '</td>
+                            <td>' . $linha["cursoExtra"] . '</td>
+                        </tr>';
+                    }
+
+                    echo '
+                            </tbody>
+                        </table>
+                    </div>';
+
+                } else {
+
+                    echo '
+                    <div class="alert alert-warning text-center">
+                        Nenhuma matrícula encontrada.
+                    </div>';
+                }
+
+                $conexao->close();
             }
-        } else {
-            echo "Sem resultado <br>";
-        }
-        $conexao->close();
-    }
-?>  
 
+            ?>
 
-<hr width="100%" align="center" size="3" color="blue">
-        <table width="400" border="0" cellspacing="0" cellspading="0" align="center">
-            <tr>
-            <td>
-                    <form method="POST" action="formMatricula.php">
-                        <center><input type="submit" value="Registrar Nova Matricula"></center>
-                    </form>
-                </td>
-                <td>
-                    <form method="POST" action="listarMatricula.php">
-                        <center><input type="submit" value="Listar Matriculas"></center>
-                    </form>
-                </td>
-                <td>
-                    <form method="POST" action="atualizarMatricula.php">
-                        <center><input type="submit" value="Atualizar Dados de Matricula"></center>
-                    </form>
-                </td>
-                <td>
-                    <form method="POST" action="apagarMatricula.php">
-                        <center><input type="submit" value="Excluir Dados de Matricula"></center>
-                    </form>
-                </td>
-            </tr>
-        </table><br>
-        <nav align="center">
-            <a href="index.php">| Home |</a>
-            <a href="formMatricula.php"> Matricula |</a>
-        </nav>
+        </div>
 
-    <hr>
-    <p align="center">Prof. Sergio Luiz da Silveira</p> 
+        <hr class="mt-4">
+
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+
+            <form method="POST" action="formMatricula.php">
+                <button type="submit"
+                        class="btn btn-outline-success">
+                    Registrar Nova Matrícula
+                </button>
+            </form>
+
+            <form method="POST" action="listarMatricula.php">
+                <button type="submit"
+                        class="btn btn-outline-primary">
+                    Listar Matrículas
+                </button>
+            </form>
+
+            <form method="POST" action="atualizarMatricula.php">
+                <button type="submit"
+                        class="btn btn-outline-info">
+                    Atualizar Dados
+                </button>
+            </form>
+
+            <form method="POST" action="apagarMatricula.php">
+                <button type="submit"
+                        class="btn btn-outline-danger">
+                    Excluir Dados
+                </button>
+            </form>
+
+        </div>
+
+        <div class="text-center mt-3">
+
+            <a href="../CRUD_ALUNO/index.php" class="btn btn-link">
+                Home
+            </a>
+
+            <a href="formMatricula.php" class="btn btn-link">
+                Matrícula
+            </a>
+
+        </div>
+
+        <hr>
+
+        <p class="text-center text-muted">
+            Prof. Sergio Luiz da Silveira
+        </p>
+
+    </div>
+
 </body>
+
 </html>

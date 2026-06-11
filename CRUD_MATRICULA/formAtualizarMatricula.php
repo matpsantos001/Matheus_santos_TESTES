@@ -1,129 +1,328 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atualizar</title>
+    <title>Atualizar Matrícula</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body style="font-family: helvetica;">
-    
-        <form>
-            <p align="center">
-                <font size="7" face="Arial">U.C Testes de Sistemas - SENAI SC</font>
-            </p>
-        </form>
-        <h4>
-            <font color="green">
-                <center>Formulário de Alteração de Dados de Matricula</center></font>
-        </h4>
 
-        <hr width="100%" align="center" size="3" color="blue"> <br>
+<body class="bg-light">
 
-        <?php 
+    <div class="container py-3">
 
-        if(empty($_POST["ID"])){
-            echo "Por favor preencher o campo ID";
+        <div class="text-center">
+            <h1 class="text-primary">
+                U.C Testes de Sistemas - SENAI SC
+            </h1>
+
+            <h4 class="text-success mt-1">
+                Formulário de Alteração de Dados de Matrícula
+            </h4>
+        </div>
+
+        <hr class="border border-dark">
+
+        <?php
+
+        $ID = "";
+        $nivel = "";
+        $turno = "";
+        $serie = "";
+        $cursoExtra = "";
+
+        if (empty($_POST["ID"])) {
+
+            echo '
+            <div class="alert alert-danger text-center">
+                Por favor preencher o campo ID.
+            </div>';
+
         } else {
+
             $ID = $_POST["ID"];
-            $conexao = new mysqli("127.0.0.1","root","","sistemaescola");
-            if($conexao->connect_errno){
-                $erro = "Ocorreu um erro na conexão com o banco de dados.";
+
+            $conexao = new mysqli(
+                "127.0.0.1",
+                "root",
+                "",
+                "sistemaescola"
+            );
+
+            if ($conexao->connect_errno) {
+                echo '
+                <div class="alert alert-danger text-center">
+                    Ocorreu um erro na conexão com o banco de dados.
+                </div>';
                 exit;
             }
+
             $conexao->set_charset("utf8");
 
-            $sql = "SELECT * FROM `matricula` WHERE id ='$ID'";
-            echo $sql."<br><br>";
+            $sql = "SELECT * FROM matricula WHERE id='$ID'";
             $result = $conexao->query($sql);
 
-            if($result){
-                if($result->num_rows>0){
-                    while($linha = $result->fetch_assoc()){
+            if ($result) {
+
+                if ($result->num_rows > 0) {
+
+                    while ($linha = $result->fetch_assoc()) {
+
                         $ID = $linha["id"];
                         $nivel = $linha["nivel"];
                         $turno = $linha["turno"];
                         $serie = $linha["serie"];
-                        $cursoExtra =  $linha["cursoExtra"];
-                    } 
-                } else {
-                    echo "ID não encontrado.<br><br>";
-                } 
-            } else {
-                echo "Erro em ".$sql."<br>".$conexao->error;
-            }
-            $conexao->close();
-        }   
-?>
+                        $cursoExtra = $linha["cursoExtra"];
+                    }
 
-        <form method="POST" action="atualizaMatricula.php" align="center">
-            <table width="500" border="0" cellspacing="0" cellspading="0" align="center">
+                } else {
+                    echo '
+                    <div class="alert alert-warning text-center">
+                        ID não encontrado.
+                    </div>';
+                }
+
+            } else {
+                echo '
+                <div class="alert alert-danger text-center">
+                    Erro: ' . $conexao->error . '
+                </div>';
+            }
+
+            $conexao->close();
+        }
+
+        ?>
+
+        <div class="card shadow p-4">
+
+            <h2 class="text-center mb-4">
+                Atualizar Dados da Matrícula
+            </h2>
+
+            <form method="POST" action="atualizaMatricula.php">
+
                 <input type="hidden" name="ID" value="<?=$ID?>">
-                <tr>
-                    <td align="left">Nivel da Matricula:</td>
-                    <td><input type="radio" name="nivel" value="Integrado" <?php echo($nivel == 'Integrado') ? "checked" : ""; ?>>Integrado
-                    <input type="radio" name="nivel" value="Sub-Seq" <?php echo($nivel == 'Sub-Seq') ? "checked" : ""; ?>>Sub-Seq</td>
-                </tr>
-                <tr>
-                    <td align="left">Turno:</td>
-                    <td><input type="radio" name="turno" value="Manha" <?php echo($turno == 'Manha') ? "checked" : ""; ?>>Manha
-                    <input type="radio" name="turno" value="Tarde" <?php echo($turno == 'Turno') ? "checked" : ""; ?>>Tarde
-                    <input type="radio" name="turno" value="Noite" <?php echo($turno == 'Noite') ? "checked" : ""; ?>>Noite</td>
-                </tr>
-                <tr>
-                    <td align="left">Série:</td>
-                    <td>
-                        <select name="serie" size="1">
+
+                <div class="row">
+
+                    <div class="col-md-3 mb-3">
+
+                        <label class="form-label fw-bold">
+                            Nível
+                        </label>
+
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="radio"
+                                   name="nivel"
+                                   value="Integrado"
+                                   <?=($nivel == 'Integrado') ? 'checked' : '';?>>
+
+                            <label class="form-check-label">
+                                Integrado
+                            </label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="radio"
+                                   name="nivel"
+                                   value="Sub-Seq"
+                                   <?=($nivel == 'Sub-Seq') ? 'checked' : '';?>>
+
+                            <label class="form-check-label">
+                                Sub-Seq
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+
+                        <label class="form-label fw-bold">
+                            Turno
+                        </label>
+
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="radio"
+                                   name="turno"
+                                   value="Manha"
+                                   <?=($turno == 'Manha') ? 'checked' : '';?>>
+
+                            <label class="form-check-label">
+                                Manhã
+                            </label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="radio"
+                                   name="turno"
+                                   value="Tarde"
+                                   <?=($turno == 'Tarde') ? 'checked' : '';?>>
+
+                            <label class="form-check-label">
+                                Tarde
+                            </label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="radio"
+                                   name="turno"
+                                   value="Noite"
+                                   <?=($turno == 'Noite') ? 'checked' : '';?>>
+
+                            <label class="form-check-label">
+                                Noite
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-2 mb-3">
+
+                        <label class="form-label fw-bold">
+                            Série
+                        </label>
+
+                        <select class="form-select" name="serie">
                             <option></option>
-                            <option <?php echo($serie == '1°') ? "selected" : ""; ?>>1°</option>
-                            <option <?php echo($serie == '2°') ? "selected" : ""; ?>>2°</option>
-                            <option <?php echo($serie == '3°') ? "selected" : ""; ?>>3°</option>
+                            <option <?=($serie == '1°') ? 'selected' : '';?>>1°</option>
+                            <option <?=($serie == '2°') ? 'selected' : '';?>>2°</option>
+                            <option <?=($serie == '3°') ? 'selected' : '';?>>3°</option>
                         </select>
-                    </td>
-                </tr>
-                <tr>
-                    <td align="left">Nome da Mãe:</td>
-                    <td><input type="radio" name="cursoExtra" value="Musica" <?php echo($cursoExtra == 'Musica') ? "checked" : ""; ?>>Musica
-                    <input type="radio" name="cursoExtra" value="Judo" <?php echo($cursoExtra == 'Judo') ? "checked" : ""; ?>>Judo
-                    <input type="radio" name="cursoExtra" value="Balet" <?php echo($cursoExtra == 'Balet') ? "checked" : ""; ?>>Balet
-                    <input type="radio" name="cursoExtra" value="Pintura" <?php echo($cursoExtra == 'Pintura') ? "checked" : ""; ?>>Pintura</td>
-                </tr>
-            </table><br>
-            <center>  
-                <input type="submit" value="Atualizar Dados">
-                <input type="reset" value="Limpar Dados">
-            </center>
-        </form>
-        
-        <hr width="100%" align="center" size="3" color="blue">
-        <table width="400" border="0" cellspacing="0" cellspading="0" align="center">
-            <tr>
-                <td>
-                    <form method="POST" action="listarMatricula.php">
-                        <center><input type="submit" value="Listar Matriculas"></center>
-                    </form>
-                </td>
-                <td>
-                    <form method="POST" action="procurarMatricula.php">
-                        <center><input type="submit" value="Consultar Matricula"></center>
-                    </form>
-                </td>
-                <td>
-                    <form method="POST" action="atualizarMatricula.php">
-                        <center><input type="submit" value="Atualizar Dados de Matricula"></center>
-                    </form>
-                </td>
-                <td>
-                    <form method="POST" action="apagarMatricula.php">
-                        <center><input type="submit" value="Excluir Dados de Matricula"></center>
-                    </form>
-                </td>
-            </tr>
-        </table><br>
-        <nav align="center">
-            <a href="index.php">| Home |</a>
-            <a href="formMatricula.php"> Matricula |</a>
-        </nav>
+
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label fw-bold">
+                            Curso Extra Curricular
+                        </label>
+
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="radio"
+                                   name="cursoExtra"
+                                   value="Musica"
+                                   <?=($cursoExtra == 'Musica') ? 'checked' : '';?>>
+
+                            <label class="form-check-label">
+                                Música
+                            </label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="radio"
+                                   name="cursoExtra"
+                                   value="Judo"
+                                   <?=($cursoExtra == 'Judo') ? 'checked' : '';?>>
+
+                            <label class="form-check-label">
+                                Judô
+                            </label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="radio"
+                                   name="cursoExtra"
+                                   value="Balet"
+                                   <?=($cursoExtra == 'Balet') ? 'checked' : '';?>>
+
+                            <label class="form-check-label">
+                                Ballet
+                            </label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="radio"
+                                   name="cursoExtra"
+                                   value="Pintura"
+                                   <?=($cursoExtra == 'Pintura') ? 'checked' : '';?>>
+
+                            <label class="form-check-label">
+                                Pintura
+                            </label>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="d-flex justify-content-center gap-2 mt-3">
+
+                    <input type="submit"
+                           value="Atualizar Dados"
+                           class="btn btn-outline-success btn-lg">
+
+                    <input type="reset"
+                           value="Limpar Dados"
+                           class="btn btn-outline-danger btn-lg">
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <hr class="mt-4">
+
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+
+            <form method="POST" action="listarMatricula.php">
+                <button type="submit" class="btn btn-outline-primary">
+                    Listar Matrículas
+                </button>
+            </form>
+
+            <form method="POST" action="procurarMatricula.php">
+                <button type="submit" class="btn btn-outline-warning">
+                    Consultar Matrícula
+                </button>
+            </form>
+
+            <form method="POST" action="atualizarMatricula.php">
+                <button type="submit" class="btn btn-outline-info">
+                    Atualizar Dados
+                </button>
+            </form>
+
+            <form method="POST" action="apagarMatricula.php">
+                <button type="submit" class="btn btn-outline-danger">
+                    Excluir Dados
+                </button>
+            </form>
+
+        </div>
+
+        <div class="text-center mt-3">
+
+            <a href="../CRUD_ALUNO/index.php" class="btn btn-link">
+                Home
+            </a>
+
+            <a href="formMatricula.php" class="btn btn-link">
+                Matrícula
+            </a>
+
+        </div>
+
         <hr>
-        <p align="center">Prof. Sergio Luiz da Silveira</p> 
+
+        <p class="text-center text-muted">
+            Prof. Sergio Luiz da Silveira
+        </p>
+
+    </div>
+
 </body>
+
 </html>

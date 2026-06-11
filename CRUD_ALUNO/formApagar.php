@@ -1,141 +1,323 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apagar</title>
-</head>
-<body style="font-family: helvetica;">
-        <p align="center">
-            <font size="7" face="Arial">U.C Testes de Sistemas - SENAI SC</font>
-        </p>
-    <h4>
-        <font color="red">
-            <center>Apagar o Aluno</center>
-        </font>   
-    </h4>
 
-    <hr width="100%" align="center" size="3" color="blue"> 
+    <title>Apagar Aluno</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+    <div class="container py-3">
+
+        <!-- Título -->
+        <div class="text-center">
+
+            <h1 class="text-primary">
+                U.C Testes de Sistemas - SENAI SC
+            </h1>
+
+            <h4 class="text-danger mt-3">
+                Apagar o Aluno
+            </h4>
+
+        </div>
+
+        <hr class="border border-dark">
 
 <?php
+
     if(empty($_POST["ID"])){
-        echo "Por favor preencher o campo ID";
+
+        echo '
+
+            <div class="alert alert-warning text-center">
+                Por favor preencher o campo ID.
+            </div>
+
+        ';
+
     } else {
+
         $ID = $_POST["ID"];
+
         $conexao = new mysqli("127.0.0.1","root","","sistemaescola");
+
         if($conexao->connect_errno){
-            $erro = "Ocorreu um erro na conexão com o banco de dados.";
+
+            echo '
+
+                <div class="alert alert-danger text-center">
+                    Ocorreu um erro na conexão com o banco de dados.
+                </div>
+
+            ';
+
             exit;
         }
+
         $conexao->set_charset("utf8");
 
         $sql = "SELECT * FROM aluno WHERE id='$ID'";
-        echo $sql."<hr>";
 
         $result = $conexao->query($sql);
 
         if($result){
-            if($result->num_rows>0){
+
+            if($result->num_rows > 0){
+
                 while($linha = $result->fetch_assoc()){
+
                     $ID = $linha["id"];
                     $nome = $linha["nome"];
                     $dataNasc = $linha["dataNascimento"];
                     $nomePai = $linha["nomePai"];
-                    $nomeMae =  $linha["nomeMae"];
+                    $nomeMae = $linha["nomeMae"];
                     $telefone = $linha["telefone"];
                     $email = $linha["email"];
                     $sexo = $linha["sexo"];
                     $bairro = $linha["bairro"];
-                } 
+
+                }
+
             } else {
-                echo "ID não encontrado.<br><br>";
-            } 
+
+                echo '
+
+                    <div class="alert alert-warning text-center">
+                        ID não encontrado.
+                    </div>
+
+                ';
+
+            }
+
         } else {
-            echo "Erro em ".$sql."<br>".$conexao->error;
+
+            echo '
+
+                <div class="alert alert-danger text-center">
+                    Erro ao executar a consulta.
+                </div>
+
+            ';
+
         }
+
         $conexao->close();
-    }  
-?>  
-<br>
 
-<form method="POST" action="apaga.php" align="center">
-            <table width="500" border="0" cellspacing="0" cellspading="0" align="center">
+    }
+
+?>
+
+        <!-- Card -->
+        <div class="card shadow p-4 mt-3 border-danger">
+
+            <h2 class="text-center text-danger mb-4">
+                Confirmar Exclusão
+            </h2>
+
+            <form method="POST" action="apaga.php">
+
                 <input type="hidden" name="ID" value="<?=$ID?>">
-                <tr>
-                    <td align="left">Nome do Aluno(a):</td>
-                    <td><input type="text" size="30" name="Nome" value="<?=$nome?>" disabled></td>
-                </tr>
-                <tr>
-                    <td align="left">Data de Nascimento:</td>
-                    <td><input type="text" size="30" name="DataNasc" placeholder="aaaa/mm/dd" maxlength="10" value="<?=$dataNasc?>" disabled onkeydown="javascript:fMasc(this,mData)"></td>
-                </tr>
-                <tr>
-                    <td align="left">Nome do Pai:</td>
-                    <td><input type="text" size="30" name="NomePai" value="<?=$nomePai?>" disabled></td>
-                </tr>
-                <tr>
-                    <td align="left">Nome da Mãe:</td>
-                    <td><input type="text" size="30" name="NomeMae" value="<?=$nomeMae?>" disabled></td>
-                </tr>
-                <tr>
-                    <td align="left">Telefone:</td>
-                    <td><input type="text" size="30" name="Telefone" maxlength="14" value="<?=$telefone?>" onkeydown="javascript:fMasc(this,mTel);" disabled></td>
-                </tr>
-                <tr>
-                    <td align="left">E-Mail</td>
-                    <td><input type="text" size="30" name="Email" value="<?=$email?>" disabled></td>
-                </tr>
-                <tr>
-                    <td align="left">Sexo</td>
-                    <td>
-                        <input type="text" size="30" value="<?=$sexo?>" disabled>
-                    </td>
-                </tr>
-                <tr>
-                    <td align="left">Bairro</td>
-                    <td>
-                        <input type="text" size="30" value="<?=$bairro?>" disabled>
-                    </td>
-                </tr>
-            </table><br>
-            <center>  
-                Tem certeza que deseja deletar este aluno(a)? <br>
-                <input type="submit" value="Deletar Aluno(a)">
-            </center>
-        </form>
 
+                <div class="mb-3">
 
-<hr width="100%" align="center" size="3" color="blue">
-        <table width="400" border="0" cellspacing="0" cellspading="0" align="center">
-            <tr>
-            <td>
-                    <form method="POST" action="formAluno.php">
-                        <center><input type="submit" value="Registrar Novo Aluno"></center>
-                    </form>
-                </td>
-                <td>
-                    <form method="POST" action="listar.php">
-                        <center><input type="submit" value="Listar Alunos"></center>
-                    </form>
-                </td>
-                <td>
-                    <form method="POST" action="atualizar.php">
-                        <center><input type="submit" value="Atualizar Dados do  Aluno"></center>
-                    </form>
-                </td>
-                <td>
-                    <form method="POST" action="procurar.php">
-                        <center><input type="submit" value="Consultar Aluno"></center>
-                    </form>
-                </td>
-            </tr>
-        </table><br>
-        <nav align="center">
-            <a href="index.php">| Home |</a>
-            <a href="formMatricula.php"> Matricula |</a>
-        </nav>
+                    <label class="form-label">
+                        Nome do Aluno(a)
+                    </label>
 
-    <hr>
-    <p align="center">Prof. Sergio Luiz da Silveira</p> 
+                    <input type="text"
+                           class="form-control"
+                           value="<?=$nome?>"
+                           disabled>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Data de Nascimento
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           value="<?=$dataNasc?>"
+                           disabled>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Nome do Pai
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           value="<?=$nomePai?>"
+                           disabled>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Nome da Mãe
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           value="<?=$nomeMae?>"
+                           disabled>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Telefone
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           value="<?=$telefone?>"
+                           disabled>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        E-Mail
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           value="<?=$email?>"
+                           disabled>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Sexo
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           value="<?=$sexo?>"
+                           disabled>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Bairro
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           value="<?=$bairro?>"
+                           disabled>
+
+                </div>
+
+                <!-- Aviso -->
+                <div class="alert alert-danger text-center">
+
+                    Tem certeza que deseja deletar este aluno(a)?
+
+                </div>
+
+                <!-- Botão -->
+                <div class="d-flex justify-content-center">
+
+                    <input type="submit"
+                           value="Deletar Aluno(a)"
+                           class="btn btn-danger btn-lg">
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- Linha -->
+        <hr class="mt-4">
+
+        <!-- Botões inferiores -->
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+
+            <form method="POST" action="formAluno.php">
+
+                <button type="submit"
+                        class="btn btn-outline-success">
+                    Registrar Novo Aluno
+                </button>
+
+            </form>
+
+            <form method="POST" action="listar.php">
+
+                <button type="submit"
+                        class="btn btn-outline-primary">
+                    Listar Alunos
+                </button>
+
+            </form>
+
+            <form method="POST" action="atualizar.php">
+
+                <button type="submit"
+                        class="btn btn-outline-info">
+                    Atualizar Dados
+                </button>
+
+            </form>
+
+            <form method="POST" action="procurar.php">
+
+                <button type="submit"
+                        class="btn btn-outline-warning">
+                    Consultar Aluno
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Links -->
+        <div class="text-center mt-3">
+
+            <a href="index.php" class="btn btn-link">
+                Home
+            </a>
+
+            <a href="../CRUD_MATRICULA/formMatricula.php" class="btn btn-link">
+                Matrícula
+            </a>
+
+        </div>
+
+        <hr>
+
+        <!-- Rodapé -->
+        <p class="text-center text-muted">
+            Prof. Sergio Luiz da Silveira
+        </p>
+
+    </div>
+
 </body>
+
 </html>

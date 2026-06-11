@@ -1,63 +1,119 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Procurar Aluno</title>
+    <title>Procurar Matrícula</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body style="font-family: helvetica;">
-    <form>
-        <p align="center">
-            <font size="7" face="Arial">U.C Teste de Sistemas - U.C Testes de Sistemas - SENAI SC</font>
+
+<body class="bg-light">
+
+    <div class="container py-3">
+
+        <div class="text-center">
+            <h1 class="text-primary">
+                U.C Testes de Sistemas - SENAI SC
+            </h1>
+
+            <h4 class="text-success mt-1">
+                Formulário de Procura de Matrícula
+            </h4>
+        </div>
+
+        <hr class="border border-dark">
+
+        <div class="card shadow p-4">
+
+            <h2 class="text-center mb-4">
+                Procurar Matrícula
+            </h2>
+
+            <form method="POST" action="consultaMatricula.php">
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">
+                        ID da Matrícula
+                    </label>
+
+                    <input type="text"
+                           name="id"
+                           class="form-control"
+                           placeholder="Digite o ID da matrícula">
+                </div>
+
+                <div class="d-flex justify-content-center gap-2 mt-3">
+
+                    <input type="submit"
+                           value="Procurar"
+                           class="btn btn-outline-primary btn-lg">
+
+                    <input type="reset"
+                           value="Limpar Dados"
+                           class="btn btn-outline-danger btn-lg">
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <hr class="mt-4">
+
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+
+            <form method="POST" action="formMatricula.php">
+                <button type="submit"
+                        class="btn btn-outline-success">
+                    Registrar Nova Matrícula
+                </button>
+            </form>
+
+            <form method="POST" action="listarMatricula.php">
+                <button type="submit"
+                        class="btn btn-outline-primary">
+                    Listar Matrículas
+                </button>
+            </form>
+
+            <form method="POST" action="atualizarMatricula.php">
+                <button type="submit"
+                        class="btn btn-outline-info">
+                    Atualizar Dados
+                </button>
+            </form>
+
+            <form method="POST" action="apagarMatricula.php">
+                <button type="submit"
+                        class="btn btn-outline-danger">
+                    Excluir Dados
+                </button>
+            </form>
+
+        </div>
+
+        <div class="text-center mt-3">
+
+            <a href="../CRUD_ALUNO/index.php" class="btn btn-link">
+                Home
+            </a>
+
+            <a href="formMatricula.php" class="btn btn-link">
+                Matrícula
+            </a>
+
+        </div>
+
+        <hr>
+
+        <p class="text-center text-muted">
+            Prof. Sergio Luiz da Silveira
         </p>
-    </form>
-    <h4>
-        <font color="red">
-            <center>Formulário de Procura de Matricula</center>
-        </font>   
-    </h4>
 
-    <hr width="100%" align="center" size="3" color="blue">
-<h1 align="center">Procurar Matricula</h1>
+    </div>
 
-<form method="POST" action="consultaMatricula.php" align="center">
-    ID da Matricula:
-    <input type="text" size="30" name="id"><br><br>
-    <input type="submit" value="Procurar">
-    <input type="reset" value="Limpar Dados">
-</form>
-
-<hr width="100%" align="center" size="3" color="blue">
-        <table width="400" border="0" cellspacing="0" cellspading="0" align="center">
-            <tr>
-            <td>
-                    <form method="POST" action="formMatricula.php">
-                        <center><input type="submit" value="Registrar Nova Matricula"></center>
-                    </form>
-                </td>
-                <td>
-                    <form method="POST" action="listarMatricula.php">
-                        <center><input type="submit" value="Listar Matricula"></center>
-                    </form>
-                </td>
-                <td>
-                    <form method="POST" action="atualizarMatricula.php">
-                        <center><input type="submit" value="Atualizar Dados de Matricula"></center>
-                    </form>
-                </td>
-                <td>
-                    <form method="POST" action="apagarMatricula.php">
-                        <center><input type="submit" value="Excluir Dados de Matricula"></center>
-                    </form>
-                </td>
-            </tr>
-        </table><br>
-        <nav align="center">
-            <a href="index.php">| Home |</a>
-            <a href="formMatricula.php"> Matricula |</a>
-        </nav>
-
-    <hr>
-    <p align="center">Prof. Sergio Luiz da Silveira</p> 
 </body>
+
 </html>
